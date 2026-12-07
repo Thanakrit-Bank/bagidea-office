@@ -39,6 +39,8 @@ daemon/monitor.txt
 daemon/monitors.txt
 daemon/monitor-debug.log
 daemon/proposals.json
+daemon/tooldetail/
+daemon/reports/
 
 # Adapter session workspace (nothing inside is tracked; settings.json is
 # per-machine config, wired by the installer - see .claude/ above)

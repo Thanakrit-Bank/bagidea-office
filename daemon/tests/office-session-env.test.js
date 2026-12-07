@@ -20,7 +20,9 @@ const SRC = fs.readFileSync(path.join(__dirname, "..", "server.js"), "utf8");
 // An `env: { … }` object literal passed to a spawn, as the three sites write it.
 const envBlocks = () => {
   const out = [];
-  const re = /env:\s*\{/g;
+  // Upstream v1.11 builds runClaude's env as `let childEnv = maxout.applyMaxOutputTokens({ … })`
+  // and spawns with `env: childEnv` — that object literal is the third site.
+  const re = /(?:env:\s*|maxout\.applyMaxOutputTokens\()\{/g;
   let m;
   while ((m = re.exec(SRC))) {
     let i = re.lastIndex - 1, depth = 0;
